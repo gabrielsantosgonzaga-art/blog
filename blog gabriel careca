@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Blog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Meu Blog</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Sobre</a>
+            <a href="#">Contato</a>
+        </nav>
+    </header>
+
+    <main id="posts">
+        <!-- Os posts aparecerão aqui -->
+    </main>
+
+    <footer>
+        <p>© 2026 Meu Blog</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background: #007acc;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 1rem;
+    text-decoration: none;
+}
+
+main {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+}
+
+.post {
+    border-bottom: 1px solid #ccc;
+    padding: 1rem 0;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    background: #222;
+    color: white;
+    margin-top: 2rem;
+}
+const posts = [
+    {
+        title: "Primeiro Post",
+        date: "09/06/2026",
+        content: "Bem-vindo ao meu blog! Este é o primeiro post."
+    },
+    {
+        title: "Segundo Post",
+        date: "10/06/2026",
+        content: "Aqui estou novamente, compartilhando mais conteúdo!"
+    }
+];
+
+const postsContainer = document.getElementById('posts');
+
+posts.forEach(post => {
+    const postElement = document.createElement('div');
+    postElement.classList.add('post');
+
+    postElement.innerHTML = `
+        <h2>${post.title}</h2>
+        <small>${post.date}</small>
+        <p>${post.content}</p>
+    `;
+
+    postsContainer.appendChild(postElement);
+});
